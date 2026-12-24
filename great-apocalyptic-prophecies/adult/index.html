@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Great Apocalyptic Prophecies | Adult Sabbath School</title>
+<meta name="description" content="Adult Sabbath School, first quarter 2027: Great Apocalyptic Prophecies.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Marcellus&display=swap">
+<link rel="stylesheet" href="../assets/home.css">
+<script src="lessons.js"></script><script src="../assets/home.js"></script>
+<style>
+/* blue, purple, scarlet and fine linen: the sanctuary veil, Exodus 26:31 */
+:root{--paper:#f5f4f8;--ink:#20183c;--soft:#5b5474;--line:#d5d0e2;--top:#1c1440;--topink:#fff;--mark:#d9a93f;--onmark:#1c1238;--num:#6a2f93;--display:"Marcellus",Georgia,serif;--body:"Literata",Georgia,serif}
+:root[data-theme=dark]{--paper:#120c2a;--ink:#ece8f6;--soft:#b3abc9;--line:#372d5a;--num:#c9a3ea}
+.veil{--tall:250vh}
+.hold{background:radial-gradient(ellipse 62% 70% at 50% 42%,#fffdf5,#fff0c0 48%,#eab95c)}
+/* the painted veil, shown twice, each copy cut to its half; the halves slide apart as the reader scrolls */
+.cloth{--o:min(1,var(--p,0)/.72);position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;clip-path:inset(0 50% 0 0);transform:translateX(calc(-42%*var(--o)*var(--o)))}
+.cloth.right{clip-path:inset(0 0 0 50%);transform:translateX(calc(42%*var(--o)*var(--o)))}.still .cloth{transform:none}
+.on-veil,.beyond{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:1.5rem}
+.on-veil{color:#fff;opacity:calc(1 - var(--p,0)*3.4);background:radial-gradient(ellipse 72% 46% at 50% 50%,rgb(14 8 38/.86),rgb(14 8 38/.5) 60%,transparent)}
+.on-veil h1{font-size:clamp(2.9rem,9.2vw,8rem);line-height:.98;max-width:9em}
+.on-veil p{font:400 clamp(1.15rem,2.4vw,1.5rem)/1.5 var(--display);margin:1.5rem 0 0}
+.js .on-veil h1{animation:arrive 1.8s .2s var(--ease) both}.js .on-veil p{animation:arrive 1.8s .7s var(--ease) both}
+@keyframes arrive{from{opacity:0;transform:translateY(26px)}}
+.beyond{color:#2a1a4e;opacity:clamp(0,(var(--p,0) - .5)*4,1)}
+.beyond blockquote{margin:0;font:400 clamp(1.9rem,5.4vw,4.4rem)/1.12 var(--display);max-width:11em}
+.beyond cite{display:block;font:400 1.1rem/1.5 var(--body);margin-top:1.2rem}
+.still .hold{height:auto}.still .on-veil,.still .beyond{position:relative;min-height:70vh;opacity:1}.still .beyond{background:#ffeeb8}
+html:not(.js) .on-veil,html:not(.js) .beyond{position:relative;min-height:60vh;opacity:1}html:not(.js) .hold{height:auto}html:not(.js) .beyond{background:#ffeeb8}
+
+.week h2{max-width:14em;margin:.6rem 0 1rem}
+.week .when{font:400 1.3rem var(--display);color:var(--num);margin:0}
+
+.js .slides article{transform:rotateY(calc(var(--turn,0)*-12deg)) scale(calc(1 - var(--far,0)*.07))}
+.slides article{position:relative;overflow:clip;min-height:27rem;color:#fff;padding:2rem;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(#0000 25%,rgb(12 6 34/.72) 62%),url(../assets/veil.jpg) var(--x) 92%/330% auto;border-bottom:8px solid #d9a93f}
+/* light falls through the cloth of the panel being read */
+.slides article::before{content:"";position:absolute;inset:0 0 40%;background:radial-gradient(ellipse 46% 78% at 50% 0,#fff3cf,rgb(255 226 150/.5) 45%,transparent);opacity:calc(1 - var(--far,0))}
+.slides article>*{position:relative}
+.slides article:nth-child(3n+1){--x:4%}.slides article:nth-child(3n+2){--x:26%}.slides article:nth-child(3n){--x:88%}
+.slides h3{font-size:clamp(2rem,5vw,2.7rem)}
+.slides p{margin:.9rem 0 0;line-height:1.5}
+.slides .ref{font-family:var(--display);color:#f6d68a}
+
+.years{background:#1c1440;color:#fff}
+.years .ends{display:flex;justify-content:space-between;font:400 clamp(2.4rem,8vw,6rem)/1 var(--display);margin-top:3.5rem}
+.years .line{position:relative;height:26px;margin:1.4rem 0;background:repeating-linear-gradient(90deg,#8d80bd 0 1px,transparent 1px calc(5% - .05px));border-right:1px solid #8d80bd}
+.years .line::before{content:"";position:absolute;left:0;top:11px;height:4px;width:100%;background:linear-gradient(90deg,#4c68d6,#8f4fc4,#d13b56,#f0c869);transform:scaleX(clamp(0,(var(--p,1) - .15)/.6,1));transform-origin:0 0}
+.years .under{display:flex;justify-content:space-between;gap:2rem}.years .under p{max-width:17rem}.years .under p:last-child{text-align:right}
+.years .lede{color:#ded7f0}
+</style>
+</head>
+<body>
+<header class="bar"><a class="home" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>2027 home</a><span>Adult</span><button id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button><i></i></header>
+<main>
+<section class="pin veil" data-p="pin"><div class="hold"><img class="cloth" src="../assets/veil-large.jpg" srcset="../assets/veil.jpg 1000w, ../assets/veil-large.jpg 1752w" sizes="max(100vw, 75vh)" alt="" width="1752" height="2336"><img class="cloth right" src="../assets/veil-large.jpg" srcset="../assets/veil.jpg 1000w, ../assets/veil-large.jpg 1752w" sizes="max(100vw, 75vh)" alt="" width="1752" height="2336">
+<div class="on-veil"><h1>Great Apocalyptic Prophecies</h1><p>Adult Sabbath School, first quarter 2027</p></div>
+<div class="beyond"><blockquote>“There is a God in heaven who reveals mysteries.”<cite>Daniel 2:28, NIV</cite></blockquote></div></div></section>
+
+<section class="week room"><div class="wide" data-now="adult"><p class="when" data-when></p><h2 class="rise" data-title></h2><p data-about></p><a class="btn" data-open>Open the lesson</a></div></section>
+
+<section class="carousel"><div class="wide"><h2 class="rise">Who we meet behind the veil</h2><p class="lede">Beasts, horns and dragons fill these visions, but each one is there to show us Jesus.</p></div>
+<div class="slides" tabindex="0" role="region" aria-label="Jesus in each vision">
+<article><h3>The stone that becomes a kingdom</h3><p>Every empire ends. The kingdom He brings doesn’t.</p><p class="ref">Daniel 2. Lesson 2</p></article>
+<article><h3>The Son of Man</h3><p>The court sits, the books are opened, and judgment is given in favor of God’s people.</p><p class="ref">Daniel 7. Lesson 3</p></article>
+<article><h3>The Prince of the host</h3><p>He serves as our High Priest in the heavenly sanctuary.</p><p class="ref">Daniel 8. Lesson 4</p></article>
+<article><h3>The Messiah</h3><p>He comes when prophecy said He would, and He is cut off for our sake.</p><p class="ref">Daniel 9. Lesson 5</p></article>
+<article><h3>The Child caught up to the throne</h3><p>The dragon waits to destroy Him, and fails.</p><p class="ref">Revelation 12. Lesson 8</p></article>
+<article><h3>The Lamb on Mount Zion</h3><p>He stands with His people, and His Father’s name is written on their foreheads.</p><p class="ref">Revelation 14. Lesson 10</p></article>
+<article><h3>The One who is coming soon</h3><p>The Bible’s last promise is His return.</p><p class="ref">Revelation 22. Lesson 12</p></article>
+</div><div class="steps"><button type="button">Back</button><output aria-live="polite"></output><button type="button">Next</button></div></section>
+
+<section class="room"><div class="years room" data-p="pass"><div class="wide"><h2>Two thousand years since the Jordan</h2><p class="lede">Daniel 9 pointed to the time of the Messiah more than 500 years ahead. The study guide dates His baptism to AD 27, which makes 2027 an anniversary.</p>
+<div class="ends"><span>AD 27</span><span>2027</span></div><div class="line"></div><div class="under"><p>Jesus is baptized in the Jordan and anointed by the Holy Spirit.</p><p>We study the prophecies while we wait for Him to return.</p></div></div></div></section>
+
+<section><div class="wide"><h2 class="rise">The 13 lessons</h2><p class="lede">Lessons open here through the quarter.</p><ol class="list" id="list" data-group="adult"></ol></div></section>
+<section class="back room"><a class="btn" href="../">Back to 2027 home</a></section>
+</main>
+<footer><div class="wide"><p>Based on the Adult Bible Study Guide by Ángel Manuel Rodríguez. This isn’t an official publication of the guide.</p><p>Scripture marked NIV is from the Holy Bible, New International Version®, NIV®. Copyright © 1973, 1978, 1984, 2011 by Biblica, Inc.® Used by permission. All rights reserved worldwide.</p></div></footer>
+</body></html>

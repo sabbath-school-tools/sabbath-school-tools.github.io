@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sabbath School Tools</title>
+<meta name="description" content="Interactive Sabbath School lessons, by quarter.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--paper:#eaf1f1;--ink:#12333b;--soft:#4a676d;--mark:#1b7f8c;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--paper:#0a1f26;--ink:#e2eff0;--soft:#a3bfc3;--mark:#6cc6cf}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.24rem/1.5 "Alegreya Sans",system-ui,sans-serif}
+main,footer{width:min(100% - 2.5rem,84rem);margin-inline:auto}
+h1,h2{font-family:Alegreya,Georgia,serif;font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.9rem,7vw,5.6rem);line-height:.92;letter-spacing:-.03em;padding-top:clamp(2rem,6vh,4rem)}
+main>p{margin:1.1rem 0 clamp(1.6rem,4vh,2.6rem);max-width:34rem;color:var(--soft)}
+.quarters{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.quarter{position:relative;isolation:isolate;overflow:hidden;min-height:min(68svh,40rem);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.4rem,2.6vw,2.2rem);border-radius:6px;background:#0c1315;color:#fff}
+.quarter img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.quarter .scroll{object-position:50% 22%}
+.quarter .river{inset:auto 0 0;height:166%}
+.quarter::after{content:"";position:absolute;inset:30% 0 0;z-index:-1;background:linear-gradient(transparent,#0c1315e0 52%)}
+.quarter p{margin:0}.quarter .when{font-weight:700}
+h2{font-size:clamp(2rem,3.6vw,3.2rem);line-height:1.02;margin:.2rem 0 .5rem}
+.go{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+.go a{min-height:48px;display:inline-grid;place-items:center;padding:.4rem 1.2rem;font-weight:700;text-decoration:none;border-radius:4px;background:#f0c869;color:#1c1a12}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}.quarter :focus-visible{outline-color:#fff}
+footer{padding:2.2rem 0 3rem;color:var(--soft);font-size:1.05rem}
+@media (max-width:760px){.quarters{grid-template-columns:1fr}.quarter{min-height:29rem}}
+</style>
+</head>
+<body>
+<main>
+<h1>Sabbath School Tools</h1>
+<p>Interactive Sabbath School lessons. Choose a quarter to begin.</p>
+<div class="quarters">
+<section class="quarter"><img class="river" src="great-apocalyptic-prophecies/assets/river.jpg" alt="" width="2400" height="1350"><p class="when">2027, first quarter</p><h2>Great Apocalyptic Prophecies</h2><p>For adults, young adults and youth</p><div class="go"><a href="great-apocalyptic-prophecies/">Open the 2027 lessons</a></div></section>
+<section class="quarter"><img class="scroll" src="img/gift-of-prophecy.jpg" alt="" width="1000" height="1334"><p class="when">2026, fourth quarter</p><h2>The Gift of Prophecy</h2><p>For adults, in English and Hiligaynon, and for youth</p><div class="go"><a href="gift-of-prophecy/">Open the 2026 adult lessons</a><a href="cornerstone-youth/">2026 youth lessons</a></div></section>
+</div>
+</main>
+<footer>This isn’t an official publication of the Seventh-day Adventist Church.</footer>
+</body></html>

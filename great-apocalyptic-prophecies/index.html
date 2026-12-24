@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sabbath School 2027</title>
+<meta name="description" content="First quarter 2027 lessons for adults, young adults and youth.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..800;1,400&family=Alegreya+Sans:wght@400;500;700&family=Anybody:wdth,wght@125,800&family=Bricolage+Grotesque:wght@800&family=Marcellus&display=swap">
+<link rel="stylesheet" href="assets/home.css">
+<script src="adult/lessons.js"></script><script src="young-adult/lessons.js"></script><script src="youth/lessons.js"></script>
+<script src="assets/home.js"></script>
+<style>
+:root{--paper:#eaf1f1;--ink:#12333b;--soft:#4a676d;--line:#c3d3d4;--top:#eaf1f1;--topink:#12333b;--mark:#1b7f8c;--onmark:#fff;--display:"Alegreya",Georgia,serif;--body:"Alegreya Sans",system-ui,sans-serif;--ui:var(--body)}
+:root[data-theme=dark]{--paper:#0a1f26;--ink:#e2eff0;--soft:#a3bfc3;--line:#27444c;--top:#0a1f26;--topink:#e2eff0;--mark:#6cc6cf;--onmark:#0a1f26}
+body{font-size:1.24rem}
+.land{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.source{position:relative;z-index:0}
+.source{padding:clamp(1.4rem,3.6vh,2.4rem) 0 27rem}
+.source h1{font-size:clamp(3.2rem,7.6vw,7rem);font-weight:700;line-height:.86;letter-spacing:-.03em}
+.source p{max-width:35rem;font-size:clamp(1.22rem,1.8vw,1.4rem);line-height:1.38;margin:1.5rem 0 0}
+.part{padding:0 0 1.8rem}
+.part h2{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:700;letter-spacing:-.02em}
+/* wide screens: the three streams run in behind the cards, so the cards sit on the end of the landscape */
+@media (min-width:900px){.source{padding-bottom:36rem}.part{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}.doors{margin-top:-9rem!important}}
+
+.doors{position:relative;z-index:1;display:flex;gap:1.1rem;width:min(100% - 2.5rem,84rem);margin-inline:auto}
+.door{position:relative;isolation:isolate;overflow:clip;flex:1 1 0;min-width:0;min-height:min(78svh,42rem);display:flex;flex-direction:column;justify-content:flex-end;padding:1.7rem;color:#fff;text-decoration:none;border-radius:6px;transition:flex-grow .9s var(--ease)}
+.door h3{font-size:clamp(2.2rem,3.6vw,3.3rem)}
+.door p{margin:.7rem 0 0;font-size:1.2rem;line-height:1.35}
+.door .for{font-weight:700}
+.door .go{align-self:flex-start;margin-top:1.4rem;min-height:48px;display:inline-grid;place-items:center;padding:.4rem 1.2rem;font-weight:700;border-radius:4px}
+.art{position:absolute;inset:0;z-index:-1}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+@media (hover:hover) and (min-width:900px){.doors:hover .door:not(:hover){flex-grow:.82}.door:hover,.door:focus-visible{flex-grow:1.3}}
+@media (max-width:899px){.doors{flex-direction:column;gap:1.3rem}.door{min-height:32rem}}
+
+/* adult: the veil opens as the door comes into view. One painting, shown twice, each copy cut to its half */
+.d1 .art{background:linear-gradient(#7a451500 30%,#5a2c14 62%,#1d0f22 85%),radial-gradient(ellipse 30% 44% at 50% 26%,#fff6d8 0,#ffdf94 38%,#e0a03f 72%,#a8642a)}
+.d1 .art img{object-position:50% 0;clip-path:inset(0 50% 0 0);transform:translateX(calc(-17%*var(--p,1)));transition:transform .9s var(--ease)}
+.d1 .art img+img{clip-path:inset(0 0 0 50%);transform:translateX(calc(17%*var(--p,1)))}
+.d1 .art::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,#170f35e6 50%)}
+@media (hover:hover){.d1:hover .art img{transform:translateX(-26%)}.d1:hover .art img+img{transform:translateX(26%)}}
+.d1 h3{font-family:"Marcellus",serif}.d1 .go{background:#f0c869;color:#1c1238}
+/* young adult: night turns to dawn while the morning star rises above the tower */
+.d2{--q:clamp(0,(var(--p,1) - .12)/.5,1)}
+.d2 .art{background:#06262e}
+.d2 .art .night{opacity:calc(1 - var(--q))}
+.d2 .art .star{position:absolute;left:50%;top:calc(32% - 19%*var(--q));opacity:min(1,var(--q)*3);width:170px;height:170px;margin:-85px;background:radial-gradient(ellipse 24% 1.2%,#fffc,transparent),radial-gradient(ellipse 1.2% 30%,#fffc,transparent),radial-gradient(#fff 0 2%,rgb(255 250 225/.55) 5%,rgb(255 244 205/.22) 18%,transparent 55%);animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{from{scale:.86}to{scale:1.14}}
+.d2 .art::after{content:"";position:absolute;inset:44% 0 0;background:linear-gradient(transparent,#06262ed9 45%)}
+.d2 h3{font-family:"Bricolage Grotesque",sans-serif;letter-spacing:-.03em}.d2 .go{background:#e0a02f;color:#0c2329}
+/* youth: before and after */
+.d3 .art{background:#0c1315}
+.d3 .art .after{clip-path:polygon(calc(118% - 88%*var(--p,1)) 0,100% 0,100% 100%,calc(98% - 88%*var(--p,1)) 100%)}
+.d3 .art::after{content:"";position:absolute;inset:42% 0 0;background:linear-gradient(transparent,#0c1315d9 45%)}
+.d3 h3{font-family:"Anybody",sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(2rem,3.2vw,2.9rem)}.d3 .go{background:#ff8a2b;color:#131a4a}
+
+.opening{display:grid;gap:.9rem;margin-top:1.1rem}
+.source .opening p{margin:0}
+blockquote{margin:0;max-width:22em;font:500 clamp(1.5rem,2.5vw,2.1rem)/1.22 var(--display);letter-spacing:-.01em}
+blockquote cite{display:block;font:500 1.1rem/1.5 var(--body);letter-spacing:0;margin-top:.4rem;color:var(--soft)}
+@media (min-width:900px){.opening{grid-template-columns:1.25fr 1fr;gap:3.5rem;align-items:start}}
+.doors{margin-bottom:5rem}
+
+/* the painted scene. --iw is how wide the painting is shown; its height is always 56.25% of that */
+.source{--iw:max(100vw,52rem);background:linear-gradient(#14252f calc(100% - 6rem),var(--paper) calc(100% - 3px));color:#eef5f4;overflow:clip;padding-bottom:calc(var(--iw)*.32 + 1.2rem)}
+.source blockquote cite{color:#b9cccb}
+.source h1,.opening{text-shadow:0 1px 18px rgb(10 24 32/.55)}
+.scene{position:absolute;z-index:-1;left:50%;bottom:2px;width:var(--iw);aspect-ratio:16/9;translate:-50% 0;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+.scene img,.scene canvas{position:absolute;left:0;width:100%;display:block}
+.scene img{top:0;height:100%}.scene canvas{top:50%;height:50%}
+.source::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:6rem;background:linear-gradient(transparent,var(--paper) 92%)}
+.part{padding-top:1.2rem}
+@media (min-width:900px){.source{padding-bottom:calc(var(--iw)*.32 + 1.2rem)}.source::after{height:2.4rem}.doors{margin-top:-2.2rem!important;width:min(100% - 2.5rem,118rem)}}
+</style>
+</head>
+<body>
+<header class="bar"><span>First quarter 2027</span><button id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button><i></i></header>
+<main>
+<section class="source"><div class="scene" aria-hidden="true"><img src="assets/river.jpg" alt="" width="2400" height="1350" fetchpriority="high"><canvas></canvas></div><div class="wide"><h1>Sabbath School 2027</h1><div class="opening"><blockquote>“And he shewed me a pure river of water of life, clear as crystal, proceeding out of the throne of God and of the Lamb.”<cite>Revelation 22:1, KJV</cite></blockquote><p>A river leaves Eden in the Bible’s first pages, and a river flows from God’s throne in its last. This quarter our three groups study both ends of that story.</p></div></div></section>
+<section class="part"><div class="wide"><h2 class="rise">Choose your group</h2></div></section>
+<section class="doors" id="doors">
+<a class="door d1" href="adult/" data-now="adult" data-p="pass"><span class="art"><img src="assets/veil.jpg" alt="" width="1000" height="1334" loading="lazy"><img src="assets/veil.jpg" alt="" width="1000" height="1334" loading="lazy"></span><h3>Adult</h3><p>Great Apocalyptic Prophecies</p><p><span class="for" data-when></span><br><span data-short></span></p><span class="go">Go to Adult</span></a>
+<a class="door d2" href="young-adult/" data-now="youngAdult" data-p="pass"><span class="art"><img src="assets/babylon-dawn.jpg" alt="" width="1000" height="1334" loading="lazy"><img class="night" src="assets/babylon-night.jpg" alt="" width="1000" height="1334" loading="lazy"><span class="star"></span></span><h3>Young Adult</h3><p>Jesus in Apocalyptic Prophecy</p><p><span class="for" data-when></span><br><span data-short></span></p><span class="go">Go to Young Adult</span></a>
+<a class="door d3" href="youth/" data-now="youth" data-p="pass"><span class="art"><img src="assets/valley-dry.jpg" alt="" width="1000" height="1334" loading="lazy"><img class="after" src="assets/valley-alive.jpg" alt="" width="1000" height="1334" loading="lazy"></span><h3>Youth</h3><p>Before and After</p><p><span class="for" data-when></span><br><span data-short></span></p><span class="go">Go to Youth</span></a>
+</section>
+</main>
+<footer><div class="wide"><p>The adult lessons are based on the Adult Bible Study Guide, the young adult lessons on inVerse and the youth lessons on Cornerstone Connections. This isn’t an official publication of any of them. <a href="../">All quarters</a></p></div></footer>
+<script>
+// The painting is an ordinary picture and never changes. A clear layer on top redraws only the water, so banks, reeds, stones and throne can't move.
+// Without WebGL, or with reduced motion, the painting simply stays still.
+addEventListener('DOMContentLoaded',async()=>{
+const img=$('.scene img'),c=$('.scene canvas'),map=new Image();map.src='assets/river-water.png';
+try{await Promise.all([img.decode(),map.decode()])}catch{return}
+const gl=c.getContext('webgl',{alpha:true,antialias:false,powerPreference:'low-power'});if(!gl)return;
+const shader=(type,src)=>{const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);return o};
+const prog=gl.createProgram();
+gl.attachShader(prog,shader(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.75-p.y*.25);gl_Position=vec4(p,0.,1.);}'));
+gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,`precision highp float;
+varying vec2 uv;uniform sampler2D pic,map;uniform float t;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+// the painting at a shifted place, but never from the land: a shift that would reach a bank is dropped
+vec3 water(vec2 shift){vec2 q=uv+shift;float m=texture2D(map,q).r;return texture2D(pic,uv+shift*smoothstep(.1,.9,m)).rgb;}
+void main(){
+ vec2 m=texture2D(map,uv).rg;float a=max(m.r,m.g);if(a<.01){gl_FragColor=vec4(0);return;}
+ vec3 col;
+ if(m.g>m.r){ // the fall under the throne
+  float n=noise(vec2(uv.x*620.,uv.y*150.-t*3.2));col=texture2D(pic,uv+vec2((n-.5)*.0009,-.0022*n)).rgb*(.9+.24*n);
+ }else{
+  // d is the distance below the horizon; far water is small and slow, near water large
+  float d=max(uv.y-.578,.006);vec2 g=vec2((uv.x-.5)/d,1./d);
+  float far=smoothstep(.008,.06,d);
+  float n1=noise(vec2(g.x*5.,g.y*3.+t*.85)),n2=noise(vec2(g.x*11.+7.,g.y*6.5+t*1.5)),n3=noise(vec2(g.x*2.2-3.,g.y*1.3+t*.45));
+  vec2 rip=vec2(n1-.5+(n2-.5)*.5,(n3-.5)+(n2-.5)*.6)*vec2(.011,.02)*min(d*3.2,1.)*(.35+.65*far);
+  // the painted ripples themselves drift toward the viewer: two copies fade into each other, so it never jumps
+  vec2 dir=vec2(uv.x-.5,d)*.075;float p1=fract(t*.11),p2=fract(t*.11+.5);
+  col=mix(water(rip-dir*(p1-.5)),water(rip-dir*(p2-.5)),abs(p1*2.-1.));
+  // light catching the moving crests, warm where the throne is reflected
+  float crest=smoothstep(.62,.9,n1*.45+n2*.55)*far,lum=dot(col,vec3(.3,.59,.11));
+  col+=crest*smoothstep(.02,.16,d)*(.03+lum*.26)*mix(vec3(.75,.95,1.),vec3(1.,.82,.5),smoothstep(.12,.0,abs(uv.x-.5)-d*.12));
+  col*=1.-.07*smoothstep(.5,.2,n1)*smoothstep(.02,.16,d);
+ }
+ gl_FragColor=vec4(col*a,a);}`));
+gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(prog),gl.getShaderInfoLog(gl.getAttachedShaders(prog)[1]));return}
+gl.useProgram(prog);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(prog,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(prog,'p'),2,gl.FLOAT,false,0,0);
+[img,map].forEach((im,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);[['WRAP_S','CLAMP_TO_EDGE'],['WRAP_T','CLAMP_TO_EDGE'],['MIN_FILTER','LINEAR'],['MAG_FILTER','LINEAR']].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,gl['TEXTURE_'+k],gl[v]));gl.uniform1i(gl.getUniformLocation(prog,i?'map':'pic'),i)});
+const time=gl.getUniformLocation(prog,'t');let on=false,id=0;
+const tick=now=>{id=0;if(!on||calm.matches)return;gl.uniform1f(time,now/1000%3600);gl.drawArrays(gl.TRIANGLES,0,3);id=requestAnimationFrame(tick)};
+const wake=()=>{c.style.visibility=calm.matches?'hidden':'';if(on&&!id)id=requestAnimationFrame(tick)};
+new ResizeObserver(()=>{const k=Math.min(devicePixelRatio||1,1.5);c.width=c.clientWidth*k;c.height=c.clientHeight*k;gl.viewport(0,0,c.width,c.height)}).observe(c);
+new IntersectionObserver(([e])=>{on=e.isIntersecting;wake()}).observe(c);calm.addEventListener('change',wake);
+c.addEventListener('webglcontextlost',()=>{on=false;c.remove()});
+});
+</script>
+</body></html>

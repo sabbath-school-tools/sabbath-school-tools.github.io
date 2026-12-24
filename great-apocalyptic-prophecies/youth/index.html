@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Before and After | Youth Sabbath School</title>
+<meta name="description" content="Youth Sabbath School, first quarter 2027: Before and After, stories from Genesis.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/home.css">
+<script src="lessons.js"></script><script src="../assets/home.js"></script>
+<style>
+@property --cut{syntax:"<percentage>";inherits:true;initial-value:42%}
+:root{--paper:#fff8e8;--ink:#131a4a;--soft:#4c5280;--line:#dcd6c6;--top:#1f3fd6;--topink:#fff;--mark:#ff8a2b;--onmark:#131a4a;--num:#1f3fd6;--round:99px;--display:"Anybody",system-ui,sans-serif;--body:"Atkinson Hyperlegible",system-ui,sans-serif;--ui:var(--body)}
+:root[data-theme=dark]{--paper:#0e1340;--ink:#f3f1ff;--soft:#b9bde6;--line:#303a86;--num:#c3e446}
+h1,h2,h3,.list b{font-weight:800;font-stretch:112%;letter-spacing:-.02em}
+
+.world{position:relative;height:calc(100svh - 52px);min-height:32rem;max-height:62rem;overflow:clip;--cut:42%}
+.js .world:not(.held){animation:open 3.4s .5s cubic-bezier(.6,0,.2,1) both}
+@keyframes open{from{--cut:100%}}
+.side{position:absolute;inset:0}
+.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.now-side{clip-path:inset(0 0 0 var(--cut))}
+.word{position:absolute;inset:0;padding:clamp(1.6rem,4.6vw,3.6rem) max(1.25rem,calc((100vw - 84rem)/2));margin:0;font:800 clamp(3.1rem,11.5vw,10rem)/.92 var(--display);font-stretch:100%;letter-spacing:-.035em}
+.before-side .word{color:#fff}.now-side .word{color:#131a4a}
+.handle{position:absolute;top:0;bottom:0;left:var(--cut);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.handle::after{content:"";position:absolute;left:50%;top:62%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M23 21l-9 9 9 9M37 21l9 9-9 9' fill='none' stroke='%231f3fd6' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.world input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.world input:focus-visible~.handle::after{outline:4px solid #ff8a2b;outline-offset:3px}
+html:not(.js) .world input,html:not(.js) .handle{display:none}
+
+.about{display:grid;gap:clamp(2.5rem,6vw,5rem)}
+@media (min-width:860px){.about{grid-template-columns:1.1fr 1fr;align-items:center}}
+.about .lede{font-size:1.4rem;line-height:1.5;margin:0}
+.week{background:#1f3fd6;color:#fff;border-radius:28px;padding:clamp(1.6rem,4vw,2.6rem)}
+.week .when{display:inline-block;background:#c3e446;color:#131a4a;font-weight:700;border-radius:99px;padding:.3rem 1rem;margin:0 0 1.1rem}
+.week h2{font-size:clamp(2rem,4.6vw,3.3rem);margin-bottom:.9rem}
+
+/* the "after" half rises when a story reaches the middle */
+.slides{--card:min(78vw,24rem)}
+.slides article{position:relative;display:grid;grid-template-rows:1.15fr 1fr;height:30rem;border-radius:28px;overflow:clip;background:#131c66}
+.js .slides article{transform:scale(calc(1 - var(--far,0)*.07)) rotate(calc(var(--turn,0)*1.6deg))}
+.slides article>div{padding:1.7rem}
+.slides .b{color:#fff}
+.slides .a{background:var(--c,#c3e446);color:#131a4a;clip-path:inset(calc(var(--far,0)*100%) 0 0 0)}
+.slides article:nth-child(3n+2){--c:#ffa24f}.slides article:nth-child(3n){--c:#a9c8ff}
+.slides h3{font-size:1.75rem;line-height:1.1;margin-bottom:.7rem}
+.slides p{margin:0;font-size:1.25rem;line-height:1.42}
+.slides .tag{font-weight:700;margin-bottom:.5rem;font-size:1.05rem}
+.slides .b .tag{color:#c3e446}
+
+/* one long walk, Genesis 1 to 37 */
+.walk{position:relative}
+.walk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.walk path{fill:none;stroke:var(--line);stroke-width:7;stroke-linecap:round}
+.walk path+path{stroke:var(--mark);stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,1))}
+.walk .list li{position:relative}
+.walk .list a,.walk .list div{grid-template-columns:4rem 1fr;gap:1.1rem;align-items:center;padding:1rem 0}
+.walk .list b{display:grid;place-items:center;width:4rem;height:4rem;border-radius:50%;background:var(--paper);border:5px solid var(--mark);font-size:1.4rem;letter-spacing:0;color:var(--ink)}
+.walk .list .now b{background:#c3e446;color:#131a4a}
+.walk .list li:nth-child(even){margin-left:clamp(1.4rem,24vw,22rem)}.walk .list li:nth-child(4n+3){margin-left:clamp(.4rem,9vw,8rem)}
+@media (max-width:600px){.walk .list a,.walk .list div{grid-template-columns:3rem 1fr}.walk .list b{width:3rem;height:3rem;font-size:1.1rem;border-width:4px}.walk .list li:nth-child(even){margin-left:2.2rem}}
+</style>
+</head>
+<body>
+<header class="bar"><a class="home" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>2027 home</a><span>Youth</span><button id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button><i></i></header>
+<main>
+<section class="world" id="world">
+<div class="side before-side"><img src="../assets/valley-dry-large.jpg" srcset="../assets/valley-dry.jpg 1000w, ../assets/valley-dry-large.jpg 1752w" sizes="max(100vw, 75vh)" alt="" width="1752" height="2336"><h1 class="word">Before<br>and After</h1></div>
+<div class="side now-side" aria-hidden="true"><img src="../assets/valley-alive-large.jpg" srcset="../assets/valley-alive.jpg 1000w, ../assets/valley-alive-large.jpg 1752w" sizes="max(100vw, 75vh)" alt="" width="1752" height="2336"><p class="word">Before<br>and After</p></div>
+<input type="range" min="0" max="100" value="42" step="1" aria-label="Slide between before creation and after"><div class="handle"></div>
+</section>
+
+<section class="room"><div class="wide about"><p class="lede">First the world was dark and empty. Then God spoke. Genesis is full of before and after stories, and most of the people in them are a lot like us: jealous, scared, waiting, running. Meet them, and watch what God does.</p>
+<div class="week rise" data-now="youth"><p class="when" data-when></p><h2 data-title></h2><p data-about></p><a class="btn" data-open>Open the lesson</a></div></div></section>
+
+<section class="carousel"><div class="wide"><h2 class="rise">13 stories, before and after</h2></div>
+<div class="slides" id="stories" tabindex="0" role="region" aria-label="Before and after in each story"></div><div class="steps"><button type="button">Back</button><output aria-live="polite"></output><button type="button">Next</button></div></section>
+
+<section class="room" style="padding-bottom:0"><div class="wide"><h2 class="rise">The long walk through Genesis</h2><p class="lede">Lessons open here through the quarter.</p><div class="walk" data-p="pass"><svg aria-hidden="true"><path></path><path pathLength="1"></path></svg><ol class="list" id="list" data-group="youth"></ol></div></div></section>
+<section class="back room"><a class="btn" href="../">Back to 2027 home</a></section>
+</main>
+<footer><div class="wide"><p>Based on Cornerstone Connections. This isn’t an official Cornerstone Connections publication.</p></div></footer>
+<script>
+// Before, after: one pair for each lesson, in order.
+const B=[
+["War breaks out in heaven.","God makes a new world and calls it very good."],
+["Adam and Eve hide among the trees.","God comes looking for them and asks, “Where are you?”"],
+["God warns Cain that sin is waiting at his door.","Cain doesn’t listen, and Abel dies. God still protects Cain’s life."],
+["Enoch lives in a world that’s losing touch with God.","He walks with God for 300 years, and then God takes him."],
+["The earth is full of violence. Noah builds a boat.","Eight people walk out onto dry ground, under a rainbow."],
+["One language, one tower, and one goal: make a name for ourselves.","The building stops, and people are scattered over the whole earth."],
+["Abram is 75, with no children and no idea where he’s going.","He’s Abraham now, the father of many nations."],
+["Abraham climbs a mountain with his son and no lamb.","There’s a ram caught in a thicket. God provides."],
+["Lot settles down near Sodom.","Angels tell him to get his family out. His sons-in-law think he’s joking."],
+["A servant stands by a well and prays for a sign.","Rebekah gives him a drink, then waters all his camels too."],
+["Jacob dresses up as his brother to steal a blessing.","He gets it, and has to run for his life."],
+["Jacob sleeps outside with a stone for a pillow.","Years later he limps home with a new name, and his brother hugs him."],
+["Joseph’s brothers are so jealous they can’t say a kind word to him.","They sell him, and he’s taken to Egypt. God isn’t finished with this family."]];
+$('#stories').innerHTML=B.map(([b,a],i)=>`<article><div class="b"><h3>${Q.youth.lessons[i][0]}</h3><p class="tag">Before</p><p>${b}</p></div><div class="a"><p class="tag">After</p><p>${a}</p></div></article>`).join('');
+addEventListener('DOMContentLoaded',()=>{
+const world=$('#world'),slide=$('input',world);
+slide.addEventListener('input',()=>{world.classList.add('held');world.style.setProperty('--cut',slide.value+'%')});
+// the path runs through every number
+const walk=$('.walk'),draw=()=>{const m=walk.getBoundingClientRect(),P=$$('b',walk).map(b=>{const o=b.closest('li'),r=b.getBoundingClientRect(),l=o.getBoundingClientRect();return[r.left-m.left+r.width/2,o.offsetTop+(l.height)/2]});
+ const d=P.map(([x,y],i)=>{if(!i)return`M${x} ${y}`;const[a,b]=P[i-1],q=(y-b)/2;return`C${a} ${b+q} ${x} ${y-q} ${x} ${y}`}).join('');$$('path',walk).forEach(p=>p.setAttribute('d',d))};
+draw();addEventListener('resize',draw);document.fonts?.ready.then(draw);
+});
+</script>
+</body></html>
