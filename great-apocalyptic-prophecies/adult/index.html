@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Marcellus&display=swap">
 <link rel="stylesheet" href="../assets/home.css">
+<link rel="stylesheet" href="../assets/zoom.css"><script src="../assets/zoom.js"></script><link rel="expect" href="#hero" blocking="render">
 <script src="lessons.js"></script><script src="../assets/home.js"></script>
 <style>
 /* blue, purple, scarlet and fine linen: the sanctuary veil, Exodus 26:31 */
@@ -18,7 +19,7 @@
 .veil{--tall:250vh}
 .hold{background:radial-gradient(ellipse 62% 70% at 50% 42%,#fffdf5,#fff0c0 48%,#eab95c)}
 /* the painted veil, shown twice, each copy cut to its half; the halves slide apart as the reader scrolls */
-.cloth{--o:min(1,var(--p,0)/.72);position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;clip-path:inset(0 50% 0 0);transform:translateX(calc(-42%*var(--o)*var(--o)))}
+.cloth{--o:min(1,var(--p,0)/.72);position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;background:url(../assets/veil.jpg) 50% 0/cover;clip-path:inset(0 50% 0 0);transform:translateX(calc(-42%*var(--o)*var(--o)))}
 .cloth.right{clip-path:inset(0 0 0 50%);transform:translateX(calc(42%*var(--o)*var(--o)))}.still .cloth{transform:none}
 .on-veil,.beyond{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:1.5rem}
 .on-veil{color:#fff;opacity:calc(1 - var(--p,0)*3.4);background:radial-gradient(ellipse 72% 46% at 50% 50%,rgb(14 8 38/.86),rgb(14 8 38/.5) 60%,transparent)}
@@ -56,7 +57,7 @@ html:not(.js) .on-veil,html:not(.js) .beyond{position:relative;min-height:60vh;o
 <body>
 <header class="bar"><a class="home" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>2027 home</a><span>Adult</span><button id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button><i></i></header>
 <main>
-<section class="pin veil" data-p="pin"><div class="hold"><img class="cloth" src="../assets/veil-large.jpg" srcset="../assets/veil.jpg 1000w, ../assets/veil-large.jpg 1752w" sizes="max(100vw, 75vh)" alt="" width="1752" height="2336"><img class="cloth right" src="../assets/veil-large.jpg" srcset="../assets/veil.jpg 1000w, ../assets/veil-large.jpg 1752w" sizes="max(100vw, 75vh)" alt="" width="1752" height="2336">
+<section class="pin veil" data-p="pin"><div class="hold" id="hero"><img class="cloth" src="../assets/veil-large.jpg" srcset="../assets/veil.jpg 1000w, ../assets/veil-large.jpg 1752w" sizes="max(100vw, 75vh)" alt="" width="1752" height="2336"><img class="cloth right" src="../assets/veil-large.jpg" srcset="../assets/veil.jpg 1000w, ../assets/veil-large.jpg 1752w" sizes="max(100vw, 75vh)" alt="" width="1752" height="2336">
 <div class="on-veil"><h1>Great Apocalyptic Prophecies</h1><p>Adult Sabbath School, first quarter 2027</p></div>
 <div class="beyond"><blockquote>“There is a God in heaven who reveals mysteries.”<cite>Daniel 2:28, NIV</cite></blockquote></div></div></section>
 

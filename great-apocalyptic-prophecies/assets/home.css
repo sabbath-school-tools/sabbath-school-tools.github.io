@@ -1,5 +1,4 @@
 /* Shared structure for the four homepages. Each page sets its own colors, typefaces and artwork. */
-@view-transition{navigation:auto}
 :root{--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
@@ -53,4 +52,4 @@ p{margin:0 0 1em}a{color:inherit}button{font:inherit;color:inherit;cursor:pointe
 footer{position:relative;z-index:2;background:var(--paper);border-top:1px solid var(--line);padding:2.2rem 0 3.5rem;font-size:1rem;color:var(--soft)}
 footer p{max-width:50rem}
 @media (max-width:480px){.bar{font-size:.95rem}.bar>span,.home{padding-inline:.55rem}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}@view-transition{navigation:none}*,*::before,*::after{animation:none!important;transition:none!important}.js .rise:not(.in){opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rise:not(.in){opacity:1;transform:none}}

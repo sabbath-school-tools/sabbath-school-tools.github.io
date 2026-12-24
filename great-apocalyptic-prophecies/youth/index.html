@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <link rel="stylesheet" href="../assets/home.css">
+<link rel="stylesheet" href="../assets/zoom.css"><script src="../assets/zoom.js"></script><link rel="expect" href="#hero" blocking="render">
 <script src="lessons.js"></script><script src="../assets/home.js"></script>
 <style>
 @property --cut{syntax:"<percentage>";inherits:true;initial-value:42%}
@@ -21,7 +22,7 @@ h1,h2,h3,.list b{font-weight:800;font-stretch:112%;letter-spacing:-.02em}
 .js .world:not(.held){animation:open 3.4s .5s cubic-bezier(.6,0,.2,1) both}
 @keyframes open{from{--cut:100%}}
 .side{position:absolute;inset:0}
-.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;background:url(../assets/valley-dry.jpg) 50% 20%/cover}.now-side img{background-image:url(../assets/valley-alive.jpg)}
 .now-side{clip-path:inset(0 0 0 var(--cut))}
 .word{position:absolute;inset:0;padding:clamp(1.6rem,4.6vw,3.6rem) max(1.25rem,calc((100vw - 84rem)/2));margin:0;font:800 clamp(3.1rem,11.5vw,10rem)/.92 var(--display);font-stretch:100%;letter-spacing:-.035em}
 .before-side .word{color:#fff}.now-side .word{color:#131a4a}
@@ -67,11 +68,11 @@ html:not(.js) .world input,html:not(.js) .handle{display:none}
 <body>
 <header class="bar"><a class="home" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>2027 home</a><span>Youth</span><button id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button><i></i></header>
 <main>
-<section class="world" id="world">
+<div id="hero"><section class="world" id="world">
 <div class="side before-side"><img src="../assets/valley-dry-large.jpg" srcset="../assets/valley-dry.jpg 1000w, ../assets/valley-dry-large.jpg 1752w" sizes="max(100vw, 75vh)" alt="" width="1752" height="2336"><h1 class="word">Before<br>and After</h1></div>
 <div class="side now-side" aria-hidden="true"><img src="../assets/valley-alive-large.jpg" srcset="../assets/valley-alive.jpg 1000w, ../assets/valley-alive-large.jpg 1752w" sizes="max(100vw, 75vh)" alt="" width="1752" height="2336"><p class="word">Before<br>and After</p></div>
 <input type="range" min="0" max="100" value="42" step="1" aria-label="Slide between before creation and after"><div class="handle"></div>
-</section>
+</section></div>
 
 <section class="room"><div class="wide about"><p class="lede">First the world was dark and empty. Then God spoke. Genesis is full of before and after stories, and most of the people in them are a lot like us: jealous, scared, waiting, running. Meet them, and watch what God does.</p>
 <div class="week rise" data-now="youth"><p class="when" data-when></p><h2 data-title></h2><p data-about></p><a class="btn" data-open>Open the lesson</a></div></div></section>

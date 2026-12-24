@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="../assets/home.css">
+<link rel="stylesheet" href="../assets/zoom.css"><script src="../assets/zoom.js"></script><link rel="expect" href="#hero" blocking="render">
 <script src="lessons.js"></script><script src="../assets/home.js"></script>
 <style>
 /* "Until the day dawns and the morning star rises", 2 Peter 1:19 */
@@ -19,8 +20,8 @@ h1,h2,h3{letter-spacing:-.025em;font-weight:800}
 .dawn{--tall:280vh}
 .hold{background:#06262e}
 /* two paintings of the same view: night fades away over dawn. The shade keeps the words easy to read */
-.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%}
-.sky.dark{opacity:clamp(0,1.15 - var(--p,0)*1.9,1)}
+.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%;background:url(../assets/babylon-dawn.jpg) 50% 44%/cover}
+.sky.dark{background-image:url(../assets/babylon-night.jpg);opacity:clamp(0,1.15 - var(--p,0)*1.9,1)}
 .hold::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(3 20 25/.74),rgb(3 20 25/.5) 45%,transparent 82%)}
 .star{position:absolute;left:78%;top:calc(50svh - 32svh*var(--p,0));width:min(70vw,34rem);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(#fff 0 1.6%,rgb(255 255 255/.55) 3.4%,rgb(255 240 200/.28) 14%,transparent 62%)}
 @media (max-width:700px){.star{top:calc(27svh - 11svh*var(--p,0))}}
@@ -60,7 +61,7 @@ cite{display:block;font:500 1.1rem/1.5 var(--display);letter-spacing:0;margin-to
 <body>
 <header class="bar"><a class="home" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>2027 home</a><span>Young Adult</span><button id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button><i></i></header>
 <main>
-<section class="pin dawn" data-p="pin"><div class="hold"><img class="sky" src="../assets/babylon-dawn-large.jpg" srcset="../assets/babylon-dawn.jpg 1000w, ../assets/babylon-dawn-large.jpg 1752w" sizes="max(100vw, 75vh)" alt="" width="1752" height="2336"><img class="sky dark" src="../assets/babylon-night-large.jpg" srcset="../assets/babylon-night.jpg 1000w, ../assets/babylon-night-large.jpg 1752w" sizes="max(100vw, 75vh)" alt="" width="1752" height="2336"><div class="star"></div>
+<section class="pin dawn" data-p="pin"><div class="hold" id="hero"><img class="sky" src="../assets/babylon-dawn-large.jpg" srcset="../assets/babylon-dawn.jpg 1000w, ../assets/babylon-dawn-large.jpg 1752w" sizes="max(100vw, 75vh)" alt="" width="1752" height="2336"><img class="sky dark" src="../assets/babylon-night-large.jpg" srcset="../assets/babylon-night.jpg 1000w, ../assets/babylon-night-large.jpg 1752w" sizes="max(100vw, 75vh)" alt="" width="1752" height="2336"><div class="star"></div>
 <div class="say night"><h1>Jesus in Apocalyptic Prophecy</h1><p>Young Adult Sabbath School, first quarter 2027</p></div>
 <div class="say day"><blockquote>“. . . a light that shines in a dark place, until the day dawns and the morning star rises in your hearts.”<cite>2 Peter 1:19, NKJV</cite></blockquote></div></div></section>
 

@@ -1,0 +1,11 @@
+/* A clicked card opens out into the painting at the top of the page it leads to, and closes back on return. zoom.js does the lining up. */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:1.1s}
+::view-transition-group(zoom){animation:none}
+::view-transition-old(zoom),::view-transition-new(zoom){animation:none;mix-blend-mode:normal;transform-origin:0 0;max-width:none}
+/* the card's picture melts into the page's painting with soft edges; zoom.js sets --soft on it alone */
+@property --soft{syntax:"<percentage>";inherits:false;initial-value:0%}
+::view-transition-old(zoom),::view-transition-new(zoom){mask:linear-gradient(90deg,#0000,#000 var(--soft),#000 calc(100% - var(--soft)),#0000),linear-gradient(#0000,#000 var(--soft),#000 calc(100% - var(--soft)),#0000);mask-composite:intersect}
+/* a card's words don't grow with its picture */
+.leaving>:not(.art,img){opacity:0!important}
