@@ -1,7 +1,7 @@
 // Title, dates, Bible chapters, the file name in lessons/ once a lesson is ready, and when it opens (Thursday 7 PM Brisbane).
 (window.Q??={}).adult={starts:'December 26',lessons:[
 ["Interpreting Apocalyptic Prophecies","December 26 – January 1","Daniel 2:27, 28","01-interpreting-apocalyptic-prophecies.html","2026-12-31T19:00:00+10:00"],
-["Daniel 2 and 7: The ABCs of Apocalyptic Prophecies","January 2–8","Daniel 2 and 7"],
+["Daniel 2 and 7: The ABCs of Apocalyptic Prophecies","January 2–8","Daniel 2 and 7","02-daniel-2-and-7.html","2027-01-07T19:00:00+10:00"],
 ["The Son of Man and the Final Judgment","January 9–15","Daniel 7"],
 ["Daniel 8: The Prince of the Heavenly Host","January 16–22","Daniel 8"],
 ["Daniel 9: The Coming of the Messiah","January 23–29","Daniel 9"],

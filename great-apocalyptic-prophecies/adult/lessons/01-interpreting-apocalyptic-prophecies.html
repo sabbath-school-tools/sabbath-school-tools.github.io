@@ -1685,6 +1685,7 @@ body { overflow-x: clip; }
     });
     e.style.setProperty("--n", n);
   }
+  all(".hero h1").forEach(function (h) { h.textContent = h.textContent; });  /* the template wraps the last word; unwrapped, it moves with the others */
   all(".hero h1, .cap h3, .page > h2, .carousel .intro h3").forEach(split);
   all(".keyhole blockquote > span, .finale h3").forEach(function (e) { split(e); e.classList.add("lights"); });
   /* not on the road: there the light itself is the lesson */
