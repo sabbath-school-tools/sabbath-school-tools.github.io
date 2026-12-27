@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Feedback | Youth Sabbath School</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--paper:#fff8e8;--ink:#131a4a;--line:#bdb59a;--field:#fffdf6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0e1340;--ink:#f3f1ff;--line:#5560b5;--field:#161d55;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#0e1340;--ink:#f3f1ff;--line:#5560b5;--field:#161d55;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+.bar{display:flex;justify-content:space-between;align-items:center;background:#1f3fd6;color:#fff;padding:4px 16px}
+.bar a{color:#fff;font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.bar button{width:44px;height:44px;background:none;border:0;color:#fff;cursor:pointer}
+main,footer .wrap{max-width:40rem;margin:0 auto;padding:0 18px}
+h1{font:800 clamp(2.4rem,9vw,4.4rem)/1.04 "Anybody",system-ui,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:2.2rem 0 1rem}
+label,legend{display:block;font-weight:700;margin:1.4rem 0 .5rem}
+fieldset{border:0;padding:0;margin:0}
+.pick{display:flex;gap:10px;align-items:center;font-weight:400;margin:0 0 10px;padding:12px 16px;border:2px solid var(--line);border-radius:18px;background:var(--field);min-height:48px}
+.pick:has(:checked){background:#c3e446;border-color:#c3e446;color:#131a4a}
+select,textarea{width:100%;font:inherit;color:inherit;background:var(--field);border:2px solid var(--line);border-radius:18px;padding:12px}
+textarea{min-height:130px}
+.btn{margin-top:1.4rem;min-height:48px;padding:12px 28px;border:0;border-radius:99px;background:#ff8a2b;color:#131a4a;font:700 18px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+footer{padding:2rem 0;font-size:16px}footer a{color:inherit}
+</style>
+</head>
+<body>
+<header class="bar"><a href="./">← All youth lessons</a><button id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></header>
+<main class="form">
+<h1>Tell us how it went</h1>
+<p>It’s anonymous. We get your answer, the lesson, your screen size and whether you use light or dark mode. Your private notes are never sent.</p>
+<form id="fb">
+<label for="lesson">Which lesson?</label><select id="lesson"><option>The website in general</option></select>
+<fieldset><legend>How was it?</legend>
+<label class="pick"><input type="radio" name="kind" value="It helped me"><span>It helped me</span></label>
+<label class="pick"><input type="radio" name="kind" value="Some parts were unclear"><span>Some parts were unclear</span></label>
+<label class="pick"><input type="radio" name="kind" value="Something didn't work"><span>Something didn’t work</span></label>
+<label class="pick"><input type="radio" name="kind" value="I have an idea"><span>I have an idea</span></label></fieldset>
+<label for="msg">Tell us more (optional)</label><textarea id="msg" maxlength="2000"></textarea>
+<button class="btn">Send feedback</button><p id="say" role="status" class="ui"></p>
+</form></main>
+<footer><div class="wrap"><p>If the button doesn’t work, <a href="https://docs.google.com/forms/d/e/1FAIpQLScdCoY3biRh0gKw0rfsfuyOT5RL-dr4Mj_ozlb2z6i2_X2u4w/viewform">use the Google form</a> and mention “Youth”.</p></div></footer>
+<script>
+const T=document.getElementById('theme'),R=document.documentElement,dark=()=>R.dataset.theme?R.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+try{const t=localStorage.getItem('ss:theme');if(t)R.dataset.theme=t}catch{}
+T.setAttribute('aria-pressed',dark());T.onclick=()=>{R.dataset.theme=dark()?'light':'dark';T.setAttribute('aria-pressed',dark());try{localStorage.setItem('ss:theme',R.dataset.theme)}catch{}};
+// Answers go to the shared "Lesson feedback" Google Form, labelled "Youth" so they stay apart from the other groups.
+// shortcut: sent "no-cors", so the page can't confirm Google stored it; use a relay if answers go missing.
+const F=document.getElementById('fb'),S=document.getElementById('say'),P=document.getElementById('lesson'),want=+new URLSearchParams(location.search).get('lesson');
+for(let i=1;i<=13;i++)P.add(new Option('Lesson '+i,'Lesson '+i,false,i===want));
+F.addEventListener('submit',async e=>{e.preventDefault();const k=F.querySelector('input:checked'),m=F.msg.value.trim(),b=F.querySelector('button');
+if(!k&&!m){S.textContent='Choose an answer or write a few words first.';return}
+b.disabled=true;S.textContent='Sending…';
+try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScdCoY3biRh0gKw0rfsfuyOT5RL-dr4Mj_ozlb2z6i2_X2u4w/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.335041523':'Youth: '+P.value,'entry.1723729585':(k?'['+k.value+'] ':'')+m,'entry.1691737280':['youth site','English',dark()?'dark':'light',innerWidth+'x'+innerHeight].join(' | ')})});F.reset();S.textContent='Thank you. Your feedback was sent.'}
+catch{S.textContent='It couldn’t be sent. Check your internet connection and try again.'}b.disabled=false});
+</script></body></html>
