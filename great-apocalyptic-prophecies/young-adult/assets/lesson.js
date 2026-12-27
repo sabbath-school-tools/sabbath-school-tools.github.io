@@ -3,7 +3,23 @@ const root=document.documentElement,dark=matchMedia('(prefers-color-scheme:dark)
 let chosen=null;try{chosen=localStorage.getItem('ss:theme')}catch{}
 const theme=()=>{root.dataset.theme=chosen||(dark.matches?'dark':'light');document.getElementById('theme')?.setAttribute('aria-pressed',root.dataset.theme==='dark')};
 theme();dark.addEventListener('change',theme);
+
+// Timed opening: <html data-opens>. Preview: ?preview=<word> opens it on this device, ?preview=off closes it. Same word in the 2027 home.js.
+// shortcut: a closed page, not a lock (it trusts the reader's clock, and the word is in this public file); a real lock needs a server
+const opens=new Date(root.dataset.opens||0),ask=new URLSearchParams(location.search),word=ask.get('preview');let peek=false;
+try{if(word==='cedar-lamp-47')localStorage.setItem('ss:preview','1');else if(word==='off')localStorage.removeItem('ss:preview');peek=localStorage.getItem('ss:preview')==='1'}catch{}
+const early=new Date()<opens&&(!/^(localhost|127\.)/.test(location.hostname)||ask.has('curtain'));
+if(word)history.replaceState(history.state,'',location.pathname+location.hash);
+if(early&&!peek)root.classList.add('shut'); // set before the page is drawn, so nothing flashes by
 addEventListener('DOMContentLoaded',()=>{
+if(early&&peek){const a=document.createElement('a');a.className='peek';a.href='?preview=off';a.textContent='Preview. Tap for the visitors’ view';document.body.append(a)}
+if(early&&!peek){const c=document.createElement('div'),pic=document.querySelector('[data-photo]');c.id='curtain';c.setAttribute('role','dialog');c.setAttribute('aria-modal','true');c.setAttribute('aria-labelledby','ct');
+ c.innerHTML='<div class="wide"><p class="ref"></p><h1 id="ct"></h1><p class="when"></p><a class="btn main" href="../index.html">See all lessons</a></div>';
+ c.querySelector('.ref').textContent=document.querySelector('.hero .ref')?.textContent||'';c.querySelector('h1').textContent=document.querySelector('.hero h1').textContent;
+ c.querySelector('.when').textContent='Opens '+opens.toLocaleString('en-AU',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+', your time.';
+ if(pic)c.style.setProperty('--pic',`url("${new URL(pic.dataset.photo,document.baseURI)}")`);
+ document.body.append(c);c.querySelector('a').focus();
+ const watch=setInterval(()=>{if(new Date()>=opens){clearInterval(watch);c.remove();root.classList.remove('shut')}},1000)}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 theme();$('#theme')?.addEventListener('click',()=>{chosen=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('ss:theme',chosen)}catch{}theme()});
