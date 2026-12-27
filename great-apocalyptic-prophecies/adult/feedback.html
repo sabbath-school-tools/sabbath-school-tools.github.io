@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Feedback | Adult Sabbath School</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Marcellus&display=swap">
+<link rel="stylesheet" href="../assets/home.css">
+<script src="lessons.js"></script><script src="../assets/home.js"></script>
+<style>
+:root{--paper:#f5f4f8;--ink:#20183c;--soft:#5b5474;--line:#d5d0e2;--top:#1c1440;--topink:#fff;--mark:#d9a93f;--onmark:#1c1238;--num:#6a2f93;--display:"Marcellus",Georgia,serif;--body:"Literata",Georgia,serif}
+:root[data-theme=dark]{--paper:#120c2a;--ink:#ece8f6;--soft:#b3abc9;--line:#372d5a;--num:#c9a3ea}
+.form{max-width:44rem}h1{font-size:clamp(2.6rem,8vw,4.6rem);margin-bottom:1.2rem}
+label,legend{display:block;font:400 1.25rem/1.4 var(--display);margin:1.6rem 0 .5rem;padding:0}fieldset{border:0;margin:1.6rem 0 0;padding:0}
+select,textarea{width:100%;font:inherit;color:inherit;background:color-mix(in srgb,var(--paper) 88%,var(--ink));border:1px solid var(--soft);border-radius:4px;padding:.7rem .9rem;min-height:50px}textarea{min-height:9rem;resize:vertical}
+option{background:var(--paper);color:var(--ink)}
+.pick{display:flex;align-items:center;gap:.8rem;min-height:48px;margin:0;font:inherit;cursor:pointer}.pick input{width:22px;height:22px;accent-color:var(--num);flex:none}
+.form .btn{margin-top:1.6rem}#say{min-height:2em;margin-top:1rem}
+</style>
+</head>
+<body>
+<header class="bar"><a class="home" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>All lessons</a><span>Feedback</span><button id="theme" type="button" aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button><i></i></header>
+<main class="wide room form">
+<h1>Tell us how it went</h1>
+<p>It’s anonymous. We get your answer, the lesson, your screen size and whether you use light or dark mode. Your private notes are never sent.</p>
+<form id="fb">
+<label for="lesson">Which lesson?</label><select id="lesson"><option>The website in general</option></select>
+<fieldset><legend>How was it?</legend>
+<label class="pick"><input type="radio" name="kind" value="It helped me"><span>It helped me</span></label>
+<label class="pick"><input type="radio" name="kind" value="Some parts were unclear"><span>Some parts were unclear</span></label>
+<label class="pick"><input type="radio" name="kind" value="Something didn't work"><span>Something didn’t work</span></label>
+<label class="pick"><input type="radio" name="kind" value="I have an idea"><span>I have an idea</span></label></fieldset>
+<label for="msg">Tell us more (optional)</label><textarea id="msg" maxlength="2000"></textarea>
+<button class="btn">Send feedback</button><p id="say" role="status" class="ui"></p>
+</form></main>
+<footer><div class="wide"><p>If the button doesn’t work, <a href="https://docs.google.com/forms/d/e/1FAIpQLScdCoY3biRh0gKw0rfsfuyOT5RL-dr4Mj_ozlb2z6i2_X2u4w/viewform">use the Google form</a> and mention “Adult”.</p></div></footer>
+<script>
+// Answers go to the shared "Lesson feedback" Google Form, labelled "Adult" so they stay apart from the other groups.
+// shortcut: sent "no-cors", so the page can't confirm Google stored it; use a relay if answers go missing.
+const F=document.getElementById('fb'),S=document.getElementById('say'),P=document.getElementById('lesson'),want=+new URLSearchParams(location.search).get('lesson');
+for(let i=1;i<=13;i++)P.add(new Option('Lesson '+i,'Lesson '+i,false,i===want));
+F.addEventListener('submit',async e=>{e.preventDefault();const k=F.querySelector('input:checked'),m=F.msg.value.trim(),b=F.querySelector('button');
+if(!k&&!m){S.textContent='Choose an answer or write a few words first.';return}
+b.disabled=true;S.textContent='Sending…';
+try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScdCoY3biRh0gKw0rfsfuyOT5RL-dr4Mj_ozlb2z6i2_X2u4w/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.335041523':'Adult: '+P.value,'entry.1723729585':(k?'['+k.value+'] ':'')+m,'entry.1691737280':['2027 adult site','English',document.documentElement.dataset.theme,innerWidth+'x'+innerHeight].join(' | ')})});F.reset();S.textContent='Thank you. Your feedback was sent.'}
+catch{S.textContent='It couldn’t be sent. Check your internet connection and try again.'}b.disabled=false});
+</script></body></html>

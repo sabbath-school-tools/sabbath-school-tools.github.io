@@ -28,13 +28,14 @@ theme();$('#theme').addEventListener('click',()=>{chosen=root.dataset.theme==='d
 const still=()=>root.classList.toggle('still',calm.matches);still();calm.addEventListener('change',still);
 
 // this week's lesson, from the reader's own date
-const now=new Date(),at=lessonFor(now),early=now<new Date(2026,11,26),over=now>=new Date(2027,2,28);
-$$('[data-now]').forEach(b=>{const g=Q[b.dataset.now],[t,d,r,f]=g.lessons[at],put=(k,v)=>{const e=$(`[data-${k}]`,b);if(e)e.textContent=v};
+const now=new Date(),later=o=>o&&now<new Date(o)?new Date(o):null, // a finished lesson can wait for its opening time
+ when=o=>'Opens '+o.toLocaleString('en-AU',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'}),at=lessonFor(now),early=now<new Date(2026,11,26),over=now>=new Date(2027,2,28);
+$$('[data-now]').forEach(b=>{const g=Q[b.dataset.now],[t,d,r,f,o]=g.lessons[at],wait=later(o),put=(k,v)=>{const e=$(`[data-${k}]`,b);if(e)e.textContent=v};
  put('when',early?`Starts ${g.starts}`:over?'The last lesson':'This week');put('title',t);put('about',`Lesson ${at+1}. ${d}. ${r}`);put('short',`Lesson ${at+1}: ${t}`);
- const go=$('[data-open]',b);if(go){if(f)go.href='lessons/'+f;else{const p=document.createElement('p');p.className='wait';p.textContent='This lesson will open here when it’s ready.';go.replaceWith(p)}}});
+ const go=$('[data-open]',b);if(go){if(f&&!wait)go.href='lessons/'+f;else{const p=document.createElement('p');p.className='wait';p.textContent=f&&wait?when(wait)+', your time.':'This lesson will open here when it’s ready.';go.replaceWith(p)}}});
 const list=$('#list');
-if(list)Q[list.dataset.group].lessons.forEach(([t,d,r,f],i)=>{const li=document.createElement('li'),e=document.createElement(f?'a':'div');li.className='rise';if(f)e.href='lessons/'+f;if(i===at)li.classList.add('now');
- const b=document.createElement('b'),h=document.createElement('h3'),s=document.createElement('small');b.textContent=i+1;h.textContent=t;s.textContent=`${d}. ${r}${f?'. Ready to open':''}`;h.append(s);e.append(b,h);li.append(e);list.append(li)});
+if(list)Q[list.dataset.group].lessons.forEach(([t,d,r,file,o],i)=>{const wait=file&&later(o),f=wait?null:file,li=document.createElement('li'),e=document.createElement(f?'a':'div');li.className='rise';if(f)e.href='lessons/'+f;if(i===at)li.classList.add('now');
+ const b=document.createElement('b'),h=document.createElement('h3'),s=document.createElement('small');b.textContent=i+1;h.textContent=t;s.textContent=`${d}. ${r}${f?'. Ready to open':wait?'. '+when(wait):''}`;h.append(s);e.append(b,h);li.append(e);list.append(li)});
 
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
 $$('.rise').forEach(e=>seen.observe(e));
