@@ -141,7 +141,7 @@ html:not(.js) .beasts,html:not(.js) .chart .say{display:none}
 .js:not(.still) .new li:nth-child(n+3)::before{transition:box-shadow .8s,background .8s}
 .js:not(.still) .zoom.done .new li:nth-child(n+3)::before{background:var(--accent);box-shadow:0 0 0 5px #ff8f6b40,0 0 22px 8px #ff8f6b99}
 .js:not(.still) .line{display:block;position:absolute;inset:0;pointer-events:none}
-.line i{position:absolute;top:0;left:var(--x);width:6px;height:1px;margin-left:-3px;background:var(--c);transform-origin:0 0;transform:translateY(var(--y,0px)) scaleY(var(--h,0))}
+.line i{position:absolute;top:0;left:var(--x);width:6px;height:100px;margin-left:-3px;background:var(--c);transform-origin:0 0;transform:translateY(var(--y,0px)) scaleY(var(--h,0))}
 .line b{position:absolute;top:0;left:var(--x);width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--c);transform:translateY(var(--y,0px));opacity:0;transition:opacity .4s}
 .line b.on{opacity:1}
 .line b:last-child{width:22px;height:22px;margin:-11px;background:#fff;box-shadow:0 0 24px 9px #cdd8ffaa}

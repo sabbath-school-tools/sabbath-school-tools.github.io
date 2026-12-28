@@ -32,7 +32,7 @@ const drawZoom=p=>{const H=zv.clientHeight,small=H<560,top=H*(small?.18:.2),low=
  const y=u=>low-(1-u)*len*z;
  U.forEach((u,i)=>{const at=y(u)+'px',on=drawn>=u&&(u>0||p>.02);[d2[i],d7[i],dots[i]].forEach(e=>vars(e,{'--y':at}));
   d2[i].classList.toggle('on',on);dots[i].classList.toggle('on',on);d7[i].classList.toggle('on',p>.26+i*.025&&p<.47);
-  if(i<5){const end=drawn<1?Math.min(y(U[i+1]),tip):y(U[i+1]);vars(bars[i],{'--y':y(u)+'px','--h':Math.max(0,end-y(u))})}});
+  if(i<5){const end=drawn<1?Math.min(y(U[i+1]),tip):y(U[i+1]);vars(bars[i],{'--y':y(u)+'px','--h':Math.max(0,end-y(u))/100})}});
  fresh.forEach((e,i)=>{vars(e,{'--y':top+len*e.style.getPropertyValue('--v')+'px'});e.classList.toggle('on',p>.62+i*.048)});
  $('.t1',zv).classList.toggle('on',p<.5);$('.t2',zv).classList.toggle('on',p>=.5);
  $('.rep',zv).classList.toggle('on',p>.3&&p<.47);$('.enl',zv).classList.toggle('on',p>.6&&p<.87);$('.last',zv).classList.toggle('on',p>=.87);
