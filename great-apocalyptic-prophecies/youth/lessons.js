@@ -1,7 +1,7 @@
 // Title, Sabbath date, Bible chapters, the file name in lessons/ once a lesson is ready, and when it opens (Thursday 7 PM Brisbane; the same time goes in the lesson page).
 (window.Q??={}).youth={starts:'December 27',lessons:[
 ["The Way of Two Worlds","For January 2","Isaiah 14, Revelation 12, Genesis 1 and 2","01-the-way-of-two-worlds.html","2026-12-31T19:00:00+10:00"],
-["Law Meets Love","For January 9","Genesis 3"],
+["Law Meets Love","For January 9","Genesis 3","02-law-meets-love.html","2027-01-07T19:00:00+10:00"],
 ["Out of Control","For January 16","Genesis 4:1–16"],
 ["A Very Long Walk With God","For January 23","Genesis 4:25 to 6:2"],
 ["Noah Way!","For January 30","Genesis 6 to 9:17"],
