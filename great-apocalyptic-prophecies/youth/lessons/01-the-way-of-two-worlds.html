@@ -1671,7 +1671,7 @@ body { overflow-x: clip; }
 .moves #s1:not(.in) { clip-path: inset(0 100% 0 0 round 28px); transform: none; }
 .moves #s2:not(.in) { clip-path: inset(0 50% 0 50% round 28px); transform: none; }
 .moves #s3:not(.in) { clip-path: inset(100% 0 0 0 round 28px); transform: translateY(40px); }
-.moves #s4:not(.in) { clip-path: inset(0 0 0 100% round 28px); transform: translateX(40px); }
+.moves #s4:not(.in) { clip-path: inset(0 0 0 100% round 28px); transform: translateX(min(40px, 50vw - 50%)); } /* never further than the space beside it: phones grew wider */
 .moves #s5:not(.in) { clip-path: inset(0 0 100% 0 round 28px); transform: rotate(-2deg); }
 .moves #s6:not(.in) { clip-path: inset(50% 0 50% 0 round 28px); transform: scale(.92); }
 .moves h2:not(.in) { opacity: .01; }
